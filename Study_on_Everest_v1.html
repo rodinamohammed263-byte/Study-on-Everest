@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study on Everest - رودينا المتولي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #0f172a; color: white; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(90deg, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <header class="glass rounded-3xl p-8 mb-8 text-center border-b-4 border-blue-500 shadow-2xl">
+            <h1 class="text-5xl font-extrabold mb-4">Study on <span class="gradient-text">Everest</span> 🏔️</h1>
+            <p class="text-gray-400 text-lg">منصتك الذكية للوصول لقمة التفوق الدراسي</p>
+            <div class="mt-6 pt-4 border-t border-gray-700">
+                <p class="text-blue-400 font-bold text-xl">الطالبة: رودينا محمد المتولي</p>
+                <p class="text-gray-300">مدرسة محمود العناني الرسمية للغات</p>
+            </div>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glass p-6 rounded-2xl border border-blue-500/20 hover:border-blue-500 transition-all">
+                <h3 class="text-xl font-bold mb-4 flex items-center"><span class="ml-2">📄</span> ملخص المادة بالذكاء الاصطناعي</h3>
+                <textarea class="w-full bg-slate-900 border border-gray-700 rounded-xl p-4 h-40 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="انسخ نص الدرس هنا للحصول على ملخص ذكي فوراً..."></textarea>
+                <button onclick="alert('جاري تحليل البيانات واستخراج النقاط الأساسية...')" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 py-3 rounded-xl font-bold transition shadow-lg">بدء التحليل</button>
+            </div>
+
+            <div class="glass p-6 rounded-2xl border border-purple-500/20 text-center">
+                <h3 class="text-xl font-bold mb-4 flex justify-center items-center"><span class="ml-2">⏱️</span> مؤقت إيفرست للتركيز</h3>
+                <div id="timerDisplay" class="text-7xl font-mono my-8 text-purple-400 font-bold">25:00</div>
+                <button onclick="startTimer()" class="bg-purple-600 hover:bg-purple-700 px-12 py-3 rounded-full font-bold shadow-xl transition transform hover:scale-105">ابدأ الصعود</button>
+            </div>
+        </div>
+
+        <footer class="mt-16 text-center text-gray-500 text-sm italic">
+            تم تطوير هذا التطبيق كجزء من مشروع مسابقة البرمجة لعام 2026 &copy; رودينا المتولي
+        </footer>
+    </div>
+
+    <script>
+        function startTimer() {
+            let timeLeft = 25 * 60;
+            const display = document.getElementById('timerDisplay');
+            const interval = setInterval(() => {
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                display.innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) { clearInterval(interval); alert('انتهى وقت التركيز! خذ استراحة قصيرة.'); }
+                timeLeft--;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
